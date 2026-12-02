@@ -30,5 +30,10 @@ jobs:
           composer global require squizlabs/php_codesniffer
           echo "$(composer global config bin-dir --absolute)" >> "$GITHUB_PATH"
 
+      - name: Report default coding-standard diagnostics
+        run: |
+          phpcs --report=json src > phpcs-report.json || true
+          php -r '$report = json_decode(file_get_contents("phpcs-report.json"), true); foreach ($report["files"] as $file => $details) { foreach ($details["messages"] as $message) { $level = strtolower($message["type"]); $text = str_replace(["%", "\r", "\n"], ["%25", "%0D", "%0A"], $message["message"]); echo "::$level file=$file,line={$message["line"]}::$text\n"; } }'
+
       - name: Check default coding standard
         run: phpcs src
