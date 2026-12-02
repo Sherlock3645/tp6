@@ -2,12 +2,15 @@ name: mes-dates
 
 on:
   push:
+    branches:
+      - mes-dates
   pull_request:
     branches:
       - master
 
 jobs:
   phpcs:
+    if: github.event_name == 'push' || github.head_ref == 'mes-dates'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
