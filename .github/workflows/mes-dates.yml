@@ -1,0 +1,34 @@
+name: mes-dates
+
+on:
+  push:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List files on push
+        if: github.event_name == 'push'
+        run: ls -la
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Display tomorrow's date
+        run: php -r "require 'src/MesDates.php'; echo (new \\UPJV\\MesDates())->demain(), PHP_EOL;"
+
+      - name: Install PHP_CodeSniffer
+        run: |
+          composer global require squizlabs/php_codesniffer
+          echo "$(composer global config bin-dir --absolute)" >> "$GITHUB_PATH"
+
+      - name: Check default coding standard
+        run: phpcs src
