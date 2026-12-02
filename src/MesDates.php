@@ -6,7 +6,7 @@
  * PHP version 8
  *
  * @category UPJV
- * @package  TP6
+ * @package  UPJV
  * @author   Sherlock3645 <356148957+Sherlock3645@users.noreply.github.com>
  * @license  https://opensource.org/licenses/MIT MIT
  * @link     https://github.com/Sherlock3645/tp6
@@ -17,7 +17,7 @@ namespace UPJV;
  * Provides date-related methods.
  *
  * @category UPJV
- * @package  TP6
+ * @package  UPJV
  * @author   Sherlock3645 <356148957+Sherlock3645@users.noreply.github.com>
  * @license  https://opensource.org/licenses/MIT MIT
  * @link     https://github.com/Sherlock3645/tp6
