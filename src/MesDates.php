@@ -7,7 +7,7 @@
  *
  * @category UPJV
  * @package  TP6
- * @author   Sherlock3645
+ * @author   Sherlock3645 <356148957+Sherlock3645@users.noreply.github.com>
  * @license  https://opensource.org/licenses/MIT MIT
  * @link     https://github.com/Sherlock3645/tp6
  */
@@ -18,7 +18,7 @@ namespace UPJV;
  *
  * @category UPJV
  * @package  TP6
- * @author   Sherlock3645
+ * @author   Sherlock3645 <356148957+Sherlock3645@users.noreply.github.com>
  * @license  https://opensource.org/licenses/MIT MIT
  * @link     https://github.com/Sherlock3645/tp6
  */
